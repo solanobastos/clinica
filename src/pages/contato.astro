@@ -1,0 +1,82 @@
+---
+import { MessageCircle, Mail, MapPin, ExternalLink } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstagramIcon from '../components/icons/InstagramIcon.astro';
+import FacebookIcon from '../components/icons/FacebookIcon.astro';
+
+const whatsappLink = "https://wa.me/5551993030335?text=Olá!%20Estou%20entrando%20em%20contato%20pelo%20site%20da%20Clínica%20Meraki%20e%20gostaria%20de%20informações.";
+const emailAddress = "contato@merakiclinica.com";
+const enderecoCompleto = "Rua Dom Pedro II, 967 — Bairro Niterói, Canoas/RS";
+const googleMapsPlaceLink = "https://www.google.com/maps/place/Cl%C3%ADnica+Meraki/@-29.9372045,-51.1732467,18z/data=!4m10!1m2!2m1!1sclinica+meraki+canoas!3m6!1s0x95197140d65e61db:0xf257216d860d020e!8m2!3d-29.9372045!4d-51.1708649!15sChVjbGluaWNhIG1lcmFraSBjYW5vYXNaFyIVY2xpbmljYSBtZXJha2kgY2Fub2FzkgESc3BlY2lhbGl6ZWRfY2xpbmljmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJ4V01WbHVjRTlNVmtKWlltdHdSMVF3YkhaalJFNXNZMFpzVTJOdFl4QULgAQD6AQQIABAb!16s%2Fg%2F11v0p15cd4?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D";
+const mapEmbedSrc = "https://www.google.com/maps?q=-29.9372045,-51.1708649&z=17&output=embed";
+---
+
+<BaseLayout title="Contato - Clínica Meraki" description="Fale com a Clínica Meraki pelo WhatsApp, e-mail ou venha nos visitar em Canoas/RS.">
+    <section class="contact-page">
+        <div class="container">
+            <div class="section-header">
+                <span>CONTATO</span>
+                <h2>Entre em Contato</h2>
+            </div>
+
+            <div class="contact-page-grid">
+                <div class="contact-info">
+                    <a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="contact-info-item">
+                        <MessageCircle size={24} />
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>Fale diretamente com a nossa recepção</p>
+                        </div>
+                    </a>
+
+                    <a href={`mailto:${emailAddress}`} class="contact-info-item">
+                        <Mail size={24} />
+                        <div>
+                            <h3>E-mail</h3>
+                            <p>{emailAddress}</p>
+                        </div>
+                    </a>
+
+                    <a href={googleMapsPlaceLink} target="_blank" rel="noopener noreferrer" class="contact-info-item">
+                        <MapPin size={24} />
+                        <div>
+                            <h3>Endereço</h3>
+                            <p>{enderecoCompleto}</p>
+                        </div>
+                    </a>
+
+                    <a href="https://www.instagram.com/merakiclinicas/" target="_blank" rel="noopener noreferrer" class="contact-info-item">
+                        <InstagramIcon size={24} />
+                        <div>
+                            <h3>Instagram</h3>
+                            <p>@merakiclinicas</p>
+                        </div>
+                    </a>
+
+                    <a href="https://www.facebook.com/meraki.clinica" target="_blank" rel="noopener noreferrer" class="contact-info-item">
+                        <FacebookIcon size={24} />
+                        <div>
+                            <h3>Facebook</h3>
+                            <p>Clínica Meraki</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="contact-map">
+                    <iframe
+                        src={mapEmbedSrc}
+                        width="100%"
+                        height="100%"
+                        style="border:0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Localização da Clínica Meraki no Google Maps"
+                    ></iframe>
+                    <a href={googleMapsPlaceLink} target="_blank" rel="noopener noreferrer" class="contact-map-link">
+                        Abrir no Google Maps <ExternalLink size={14} />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</BaseLayout>

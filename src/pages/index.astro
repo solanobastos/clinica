@@ -1,0 +1,318 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { Heart, Handshake, Target, Trophy } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SpecialtyCard from '../components/SpecialtyCard.astro';
+
+import heroImage from '../assets/images/facahda_vertical2.png';
+import sobreImage from '../assets/images/fachada_vertical_banner.png';
+import fachadaEstrutura from '../assets/images/fachada_horizontal1.jpeg';
+import recepcao1 from '../assets/images/recepcao1.jpeg';
+import recepcao2 from '../assets/images/recepcao2.jpeg';
+import recepcao3 from '../assets/images/recepcao3.jpeg';
+import salaFono1 from '../assets/images/salaFono1_horizontal.jpeg';
+import salaFono2 from '../assets/images/salaFono2_horizontal.jpeg';
+import salaFisio from '../assets/images/salaFisio_horizontal.jpeg';
+import salaPsicom from '../assets/images/salaPsicom_horizontal.jpeg';
+import salaTO1 from '../assets/images/salaTO1_horizontal.jpeg';
+import salaTO2 from '../assets/images/salaTO2_horizontal.jpeg';
+
+const whatsappInfo = "https://wa.me/5551993030335?text=Olá!%20Estou%20entrando%20em%20contato%20pelo%20site%20da%20Clínica%20Meraki%20e%20gostaria%20de%20informações.";
+const whatsappEspecialidades = "https://wa.me/5551993030335?text=Olá!%20Conheci%20a%20Clínica%20Meraki%20pelo%20site%20e%20gostaria%20de%20receber%20mais%20informações%20sobre%20os%20atendimentos%20e%20especialidades%20oferecidas.";
+
+const specialties = (await getCollection('specialties')).sort((a, b) => a.data.order - b.data.order);
+
+const estruturaSalas = [
+    { img: salaFono1, titulo: "Sala de Fonoaudiologia e Psicologia", desc: "Ambiente reservado para sessões individuais de Fonoaudiologia, Psicologia, Psicopedagogia, Nutrição e Musicoterapia." },
+    { img: salaFono2, titulo: "Sala de Musicoterapia e Psicopedagogia", desc: "Espaço para atendimentos de Fonoaudiologia, Musicoterapia e Psicopedagogia." },
+    { img: salaFisio, titulo: "Sala de Fisioterapia", desc: "Estrutura voltada à prática de Terapia Ocupacional, Fisioterapia e Psicomotricidade, com espaço para exercícios orientados." },
+    { img: salaPsicom, titulo: "Sala de Psicomotricidade", desc: "Ambiente amplo para atividades de coordenação motora e estimulação sensorial, usado por Terapia Ocupacional e Psicomotricidade." },
+    { img: salaTO1, titulo: "Sala de Terapia Ocupacional (1)", desc: "Sala equipada para intervenções de Terapia Ocupacional, com materiais de apoio ao desenvolvimento de habilidades funcionais." },
+    { img: salaTO2, titulo: "Sala de Terapia Ocupacional (2)", desc: "Segunda sala dedicada à Terapia Ocupacional e Fisioterapia, garantindo atendimentos simultâneos sem conflito de agenda." },
+];
+---
+
+<BaseLayout title="Clínica Meraki">
+    <!-- HERO -->
+    <section class="hero">
+        <Image src={heroImage} alt="Fachada da Clínica Meraki" class="hero-bg" widths={[640, 1024, 1600]} sizes="100vw" />
+        <div class="overlay"></div>
+
+        <div class="hero-content">
+            <span class="tag">Clínica Multidisciplinar</span>
+            <h1>Seja bem-vindo à Clínica Meraki!</h1>
+            <p>
+                Especializados no desenvolvimento e qualidade de vida, oferecemos atendimento humanizado
+                e integrado para crianças, adolescentes e adultos.
+            </p>
+
+            <div class="hero-buttons">
+                <a href={whatsappEspecialidades} class="btn-primary" target="_blank" rel="noopener noreferrer">
+                    Agendar Avaliação
+                </a>
+                <a href="#sobre" class="btn-secondary">Conheça a Clínica</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="about">
+        <div class="container">
+            <div class="section-header">
+                <span>QUEM SOMOS</span>
+                <h2>Sobre a Clínica Meraki</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="placeholder-image">
+                        <Image src={sobreImage} alt="Fachada da Clínica Meraki" width={500} />
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <h3>Nossa História</h3>
+                    <p>
+                        Clínica Meraki, Meraki significa fazer algo com alma, criatividade e amor. Fundada em 2023, a
+                        Clínica Meraki nasceu do sonho de criar um espaço acolhedor e especializado para atender
+                        crianças, adolescentes e adultos com necessidades especiais, especialmente aqueles com
+                        Transtorno do Espectro Autista (TEA). Nossa missão é promover o desenvolvimento e a qualidade de
+                        vida por meio de um atendimento humanizado e integrado, utilizando o Método ABA (Applied
+                        Behavior Analysis) como base para nossas intervenções terapêuticas.
+                        Somos uma clínica multidisciplinar especializada no desenvolvimento e qualidade de vida,
+                        oferecendo atendimento humanizado e integrado para crianças, adolescentes e adultos. Possuimos
+                        diversas especialidades, como psicologia, fonoaudiologia, terapia ocupacional, psicopedagogia e
+                        musicoterapia, entre outras. Todos os profissionais utilizam o Método ABA (Applied Behavior
+                        Analysis) em seus atendimentos.
+                        Nossa equipe é composta por profissionais altamente qualificados e dedicados a proporcionar o
+                        melhor cuidado para nossos pacientes.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <h3>Missão</h3>
+                    <p>
+                        Promover a autonomia das crianças e adolescentes, neuroatípicas e com Transtorno do Espectro
+                        Autista (TEA) possibilitando a aquisição e o desenvolvimento das habilidades.
+                    </p>
+                </div>
+
+                <div class="mission-card">
+                    <h3>Visão</h3>
+                    <p>
+                        Atender com excelência crianças, jovens e suas famílias, comprometendo-se com o desenvolvimento
+                        alicerçado na ciência e progresso no processo terapêutico.
+                    </p>
+                </div>
+
+                <div class="mission-card">
+                    <h3>Valores</h3>
+                    <p>Respeito</p>
+                    <p>Amor</p>
+                    <p>Ética</p>
+                    <p>Rede de Apoio</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESPECIALIDADES -->
+    <section id="especialidades" class="specialties">
+        <div class="container">
+            <div class="section-header">
+                <span>ATENDIMENTOS</span>
+                <h2>Nossas Especialidades</h2>
+            </div>
+
+            <div class="specialties-grid">
+                {specialties.map((specialty) => (
+                    <SpecialtyCard
+                        slug={specialty.id}
+                        name={specialty.data.name}
+                        icon={specialty.data.icon}
+                        summary={specialty.data.summary}
+                    />
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="differentials">
+        <div class="container">
+            <div class="section-header">
+                <span>DIFERENCIAIS</span>
+                <h2>Por que escolher a Meraki?</h2>
+            </div>
+
+            <div class="differentials-grid">
+                <div class="differential-card">
+                    <div class="diff-icon"><Heart size={40} /></div>
+                    <h3>Atendimento Humanizado</h3>
+                    <p>Todos nossos profissionais são treinados para oferecer um atendimento compassivo e respeitoso, garantindo que cada paciente se sinta valorizado e compreendido.</p>
+                </div>
+
+                <div class="differential-card">
+                    <div class="diff-icon"><Handshake size={40} /></div>
+                    <h3>Equipe Integrada</h3>
+                    <p>Nossa equipe multidisciplinar trabalha em conjunto para desenvolver um plano de tratamento personalizado, garantindo uma abordagem holística e eficaz para cada paciente.</p>
+                </div>
+
+                <div class="differential-card">
+                    <div class="diff-icon"><Target size={40} /></div>
+                    <h3>Plano Terapêutico</h3>
+                    <p>Desenvolvemos um plano terapêutico personalizado para cada paciente, baseado em uma avaliação detalhada e nas necessidades específicas de cada indivíduo, garantindo um tratamento eficaz e direcionado.</p>
+                </div>
+
+                <div class="differential-card">
+                    <div class="diff-icon"><Trophy size={40} /></div>
+                    <h3>Excelência Profissional</h3>
+                    <p>Contamos com uma equipe de profissionais altamente qualificados e dedicados a proporcionar o melhor cuidado para nossos pacientes, garantindo um atendimento de qualidade e resultados positivos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Agende uma avaliação e conheça a Meraki!</h2>
+            <p>Entre em contato e descubra como podemos ajudar.</p>
+            <a href={whatsappEspecialidades} target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                Falar no WhatsApp (Clique Aqui)
+            </a>
+        </div>
+    </section>
+
+    <!-- ESTRUTURA -->
+    <section id="estrutura" class="estrutura">
+        <div class="container">
+            <div class="section-header">
+                <span>ESTRUTURA</span>
+                <h2>Conheça Nosso Espaço</h2>
+                <h3 style="text-align: center; font-weight: 400; color: var(--text-medium)">
+                    A Clinica Meraki oferece um ambiente acolhedor e moderno, projetado para proporcionar conforto e
+                    bem-estar aos nossos pacientes. Nossas salas de atendimento são equipadas com recursos adequados
+                    para cada especialidade, garantindo um atendimento de qualidade e personalizado.
+                    Atualmente a clínica conta com a recepção e 10 salas de atendimento. Segue abaixo algumas fotos da
+                    nossa estrutura:
+                </h3>
+            </div>
+
+            <div class="estrutura-grid">
+                <div class="estrutura-item">
+                    <Image src={fachadaEstrutura} alt="Fachada da Clínica Meraki" width={500} />
+                    <div class="descricao-estrutura">
+                        <h3>Fachada da Clínica</h3>
+                        <p>Entrada acolhedora, com identificação visual da Meraki logo na chegada.</p>
+                    </div>
+                </div>
+
+                <div class="estrutura-item">
+                    <Image src={recepcao1} alt="Recepção da Clínica Meraki" width={500} />
+                    <div class="descricao-estrutura">
+                        <h3>Recepção</h3>
+                        <p>Espaço de espera pensado para o conforto das famílias antes e depois dos atendimentos.</p>
+                    </div>
+                </div>
+
+                <div class="estrutura-item">
+                    <Image src={recepcao2} alt="Recepção da Clínica Meraki" width={500} />
+                    <div class="descricao-estrutura">
+                        <h3>Recepção</h3>
+                        <p>Ambiente amplo e iluminado, com acessibilidade para crianças, adolescentes e adultos.</p>
+                    </div>
+                </div>
+
+                {estruturaSalas.map((sala) => (
+                    <div class="estrutura-item">
+                        <Image src={sala.img} alt="Sala de Atendimento da Clínica Meraki" width={500} />
+                        <div class="descricao-estrutura">
+                            <h3>{sala.titulo}</h3>
+                            <p>{sala.desc}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="duvidas">
+        <div class="container">
+            <div class="section-header">
+                <span>DÚVIDAS</span>
+                <h2>Perguntas Frequentes</h2>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">O que é uma Clínica Multidisciplinar?</button>
+                    <div class="faq-answer">
+                        <p>
+                            Uma clínica multidisciplinar é um modelo de saúde que reúne profissionais de diferentes
+                            especialidades sob o mesmo espaço, em vez de atuar de forma isolada. Como exemplo a clínica
+                            Meraki, que possui uma equipe composta por psicólogos, fonoaudiólogos, terapeutas
+                            ocupacionais, psicopedagogos, musicoterapeutas, nutricionistas, psicomotricistas,
+                            fisioterapeutas e assistentes terapêuticos. Esses profissionais trabalham em conjunto para
+                            oferecer um atendimento integrado e personalizado, garantindo uma visão completa e
+                            humanizada do paciente.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">O que significa Método ABA?</button>
+                    <div class="faq-answer">
+                        <p>
+                            O Método ABA (Applied Behavior Analysis) é uma abordagem terapêutica baseada na análise do
+                            comportamento. Ele é amplamente utilizado no tratamento de crianças com TEA (Transtorno do
+                            Espectro Autista) e tem como objetivo promover o desenvolvimento de habilidades sociais,
+                            comunicativas e comportamentais por meio de técnicas específicas de reforço positivo e
+                            intervenção personalizada.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">O que é o TEA (Transtorno do Espectro Autista)?</button>
+                    <div class="faq-answer">
+                        <p>
+                            O TEA (Transtorno do Espectro Autista) é um transtorno do desenvolvimento que afeta a
+                            comunicação e o comportamento. As pessoas com TEA podem ter dificuldades em interagir
+                            socialmente, comunicar-se e exibir comportamentos repetitivos.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">Como funciona o atendimento multidisciplinar para pacientes com TEA?</button>
+                    <div class="faq-answer">
+                        <p>
+                            O atendimento multidisciplinar para pacientes com TEA envolve uma equipe de profissionais
+                            de diferentes áreas, como psicologia, fonoaudiologia, terapia ocupacional, psicopedagogia,
+                            musicoterapia, entre outras. Esses profissionais trabalham em conjunto para desenvolver um
+                            plano de tratamento personalizado, que pode incluir terapias específicas para melhorar a
+                            comunicação, habilidades sociais, comportamento e desenvolvimento geral do paciente.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">Quais são os sinais de alerta para o TEA?</button>
+                    <div class="faq-answer">
+                        <p>
+                            Os sinais de alerta para o TEA podem incluir dificuldades na comunicação verbal e não
+                            verbal, falta de interesse em interações sociais, comportamentos repetitivos, resistência a
+                            mudanças na rotina, entre outros. É importante observar esses sinais e buscar uma avaliação
+                            profissional se houver suspeita de TEA.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</BaseLayout>

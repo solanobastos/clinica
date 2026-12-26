@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SpecialtyIcon from '../../components/SpecialtyIcon.astro';
+
+export async function getStaticPaths() {
+    const specialties = await getCollection('specialties');
+    return specialties.map((specialty) => ({
+        params: { slug: specialty.id },
+        props: { specialty },
+    }));
+}
+
+const { specialty } = Astro.props;
+const { Content } = await render(specialty);
+const whatsappLink = `https://wa.me/5551993030335?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20${encodeURIComponent(specialty.data.name)}%20na%20Clínica%20Meraki.`;
+---
+
+<BaseLayout title={`${specialty.data.name} - Clínica Meraki`} description={specialty.data.summary}>
+    <section class="specialty-page">
+        <div class="container">
+            <a href="/especialidades" class="back-link">← Ver todas as especialidades</a>
+
+            <div class="specialty-page-grid">
+                <aside class="specialty-page-sidebar">
+                    <div class="icon-lg">
+                        <SpecialtyIcon name={specialty.data.icon as any} size={56} />
+                    </div>
+                    <h1>{specialty.data.name}</h1>
+                    <a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Agendar avaliação
+                    </a>
+                </aside>
+
+                <div class="specialty-page-content">
+                    <Content />
+
+                    <h2>Como funciona o atendimento</h2>
+                    <p>
+                        As sessões de {specialty.data.name.toLowerCase()} são conduzidas por profissionais
+                        qualificados, com base no Método ABA (Applied Behavior Analysis) e em uma avaliação
+                        inicial detalhada. O plano terapêutico é individualizado e acompanhado de perto pela
+                        equipe multidisciplinar da Meraki, com objetivos que evoluem junto ao desenvolvimento
+                        do paciente.
+                    </p>
+
+                    <h2>O que esperar da avaliação inicial</h2>
+                    <p>
+                        Antes do início dos atendimentos, é feita uma avaliação para entender as necessidades
+                        específicas do paciente e da família. A partir dela, a equipe define os objetivos
+                        terapêuticos e a frequência recomendada das sessões, sempre em diálogo com os
+                        responsáveis.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import SpecialtyIcon from './SpecialtyIcon.astro';
+
+interface Props {
+    slug: string;
+    name: string;
+    icon: string;
+    summary: string;
+}
+
+const { slug, name, icon, summary } = Astro.props;
+---
+
+<a href={`/especialidades/${slug}`} class="specialty-card">
+    <div class="icon">
+        <SpecialtyIcon name={icon as any} />
+    </div>
+    <h3>{name}</h3>
+    <p>{summary}</p>
+    <span class="specialty-card-cta">
+        Saiba mais <ArrowRight size={16} />
+    </span>
+</a>

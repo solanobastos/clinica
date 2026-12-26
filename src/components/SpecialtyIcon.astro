@@ -1,0 +1,25 @@
+---
+import { Brain, MessagesSquare, Hand, BookOpen, Music, Apple, Activity, Footprints, Star } from '@lucide/astro';
+
+const icons = {
+    Brain,
+    MessagesSquare,
+    Hand,
+    BookOpen,
+    Music,
+    Apple,
+    Activity,
+    Footprints,
+    Star,
+};
+
+interface Props {
+    name: keyof typeof icons;
+    size?: number;
+}
+
+const { name, size = 48 } = Astro.props;
+const IconComponent = icons[name];
+---
+
+<IconComponent size={size} />

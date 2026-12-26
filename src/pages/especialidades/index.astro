@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SpecialtyCard from '../../components/SpecialtyCard.astro';
+
+const specialties = (await getCollection('specialties')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Especialidades - Clínica Meraki" description="Conheça em detalhes cada uma das especialidades oferecidas pela Clínica Meraki.">
+    <section class="especialidades-hero">
+        <div class="container">
+            <div class="section-header">
+                <span>ATENDIMENTOS</span>
+                <h2>Especialidades em detalhe</h2>
+            </div>
+            <p class="especialidades-intro">
+                Cada especialidade tem sua própria abordagem dentro do Método ABA. Clique em uma das áreas
+                abaixo para entender como funciona o atendimento, o que esperar das sessões e como ela se
+                encaixa no plano terapêutico do paciente.
+            </p>
+        </div>
+    </section>
+
+    <section class="specialties">
+        <div class="container">
+            <div class="specialties-grid">
+                {specialties.map((specialty) => (
+                    <SpecialtyCard
+                        slug={specialty.id}
+                        name={specialty.data.name}
+                        icon={specialty.data.icon}
+                        summary={specialty.data.summary}
+                    />
+                ))}
+            </div>
+        </div>
+    </section>
+</BaseLayout>
